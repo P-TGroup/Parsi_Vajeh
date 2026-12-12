@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پارسی واژه | فرهنگ لغت آنلاین</title>
+<style>
+  :root{
+    --lajvardi: #1a2a6c;
+    --nili: #113f67;
+    --firouzeh: #0f7173;
+    --tala: #c9a227;
+    --krem: #f7f1e3;
+    --sormeh: #0b132b;
+  }
+
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+
+  body{
+    font-family: "Vazirmatn", "Tahoma", "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--sormeh);
+    color: var(--krem);
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(15,113,115,.35), transparent 60%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><g fill='none' stroke='%23c9a227' stroke-opacity='0.18' stroke-width='1.2'><circle cx='100' cy='100' r='80'/><circle cx='100' cy='100' r='55'/><circle cx='100' cy='100' r='30'/><path d='M100 20 L110 60 L100 80 L90 60 Z'/><path d='M100 180 L110 140 L100 120 L90 140 Z'/><path d='M20 100 L60 90 L80 100 L60 110 Z'/><path d='M180 100 L140 90 L120 100 L140 110 Z'/><path d='M45 45 Q100 20 155 45 Q100 70 45 45 Z'/><path d='M45 155 Q100 180 155 155 Q100 130 45 155 Z'/></g></svg>"),
+      linear-gradient(160deg, #0b132b 0%, #1a2a6c 55%, #113f67 100%);
+    background-size: cover, 200px 200px, cover;
+    z-index: -2;
+  }
+
+  body::after{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,162,39,.15), transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .card{
+    width: 100%;
+    max-width: 720px;
+    background: rgba(11,19,43,.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(201,162,39,.45);
+    border-radius: 22px;
+    padding: 40px 32px;
+    box-shadow:
+      0 0 0 6px rgba(15,113,115,.15),
+      0 25px 60px rgba(0,0,0,.6),
+      inset 0 1px 0 rgba(255,255,255,.05);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before,
+  .card::after{
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border: 2px solid rgba(201,162,39,.35);
+    border-radius: 50%;
+    opacity: .5;
+    pointer-events: none;
+  }
+  .card::before{ top: -60px; right: -60px; }
+  .card::after{ bottom: -60px; left: -60px; }
+
+  .brand{
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+  }
+
+  .brand h1{
+    font-size: 2.3rem;
+    letter-spacing: 2px;
+    color: var(--tala);
+    font-weight: 700;
+    text-shadow: 0 2px 18px rgba(201,162,39,.35);
+  }
+
+  .brand .sub{
+    margin-top: 8px;
+    color: #cfd8e8;
+    font-size: .95rem;
+    letter-spacing: 1px;
+  }
+
+  .ornament{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 0 4px;
+  }
+  .ornament span{
+    display: block;
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, var(--tala), transparent);
+  }
+  .ornament i{
+    width: 8px;
+    height: 8px;
+    background: var(--tala);
+    transform: rotate(45deg);
+    display: block;
+    opacity: .9;
+  }
+
+  .lang-row{
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .lang-btn{
+    background: rgba(15,113,115,.15);
+    border: 1px solid rgba(15,113,115,.6);
+    color: #cfe9e9;
+    padding: 10px 26px;
+    border-radius: 30px;
+    font-size: .95rem;
+    cursor: pointer;
+    transition: all .25s ease;
+    font-family: inherit;
+    letter-spacing: .5px;
+  }
+
+  .lang-btn:hover{
+    border-color: var(--tala);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .lang-btn.active{
+    background: linear-gradient(135deg, var(--firouzeh), var(--nili));
+    border-color: var(--tala);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(15,113,115,.4);
+  }
+
+  .search-box{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .search-box input{
+    flex: 1;
+    padding: 15px 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(201,162,39,.4);
+    background: rgba(247,241,227,.06);
+    color: var(--krem);
+    font-size: 1.05rem;
+    font-family: inherit;
+    outline: none;
+    transition: all .25s ease;
+  }
+
+  .search-box input::placeholder{
+    color: #9fb0c9;
+  }
+
+  .search-box input:focus{
+    border-color: var(--tala);
+    box-shadow: 0 0 0 3px rgba(201,162,39,.15);
+    background: rgba(247,241,227,.1);
+  }
+
+  .search-box button{
+    padding: 0 28px;
+    border-radius: 14px;
+    border: 1px solid var(--tala);
+    background: linear-gradient(135deg, #c9a227, #a8841c);
+    color: #0b132b;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .25s ease;
+    white-space: nowrap;
+  }
+
+  .search-box button:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(201,162,39,.35);
+  }
+
+  .search-box button:active{
+    transform: translateY(0);
+  }
+
+  .result{
+    min-height: 90px;
+    background: rgba(15,113,115,.1);
+    border: 1px dashed rgba(201,162,39,.35);
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.15rem;
+    color: #e8eef8;
+    transition: all .3s ease;
+    line-height: 1.9;
+  }
+
+  .result .word{
+    color: var(--tala);
+    font-weight: 700;
+  }
+
+  .result.error{
+    color: #ff9b9b;
+    border-color: rgba(255,155,155,.4);
+  }
+
+  .result.pop{
+    animation: pop .35s ease;
+  }
+
+  @keyframes pop{
+    0%{ transform: scale(.97); opacity: .5; }
+    100%{ transform: scale(1); opacity: 1; }
+  }
+
+  .suggest{
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .suggest span{
+    font-size: .8rem;
+    color: #9fb0c9;
+    padding: 5px 12px;
+    border: 1px solid rgba(201,162,39,.2);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+
+  .suggest span:hover{
+    border-color: var(--tala);
+    color: var(--tala);
+  }
+
+  @media (max-width: 520px){
+    .card{ padding: 30px 20px; }
+    .brand h1{ font-size: 1.8rem; }
+    .search-box{ flex-direction: column; }
+    .search-box button{ padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="brand">
+      <h1>پارسی واژه</h1>
+      <div class="ornament"><span></span><i></i><span></span></div>
+      <p class="sub">فرهنگ لغت دو زبانه با نگاره‌های ایرانی</p>
+    </div>
+
+    <div class="lang-row">
+      <button class="lang-btn active" data-lang="fa-en">فارسی ← انگلیسی</button>
+      <button class="lang-btn" data-lang="en-fa">انگلیسی ← فارسی</button>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="wordInput" placeholder="واژه فارسی را بنویسید...">
+      <button id="searchBtn">ترجمه</button>
+    </div>
+
+    <div class="result" id="result">
+      واژه‌ای جستجو کنید تا معنی آن را ببینید
+    </div>
+
+    <div class="suggest" id="suggest">
+      <span>آب</span><span>خورشید</span><span>کتاب</span>
+      <span>دوستی</span><span>عشق</span><span>آسمان</span>
+    </div>
+  </main>
+
+<script>
+  /* ================= دیکشنری ================= */
+  const dict = {
+    "آب": "Water",
+    "خورشید": "Sun",
+    "کتاب": "Book",
+    "دوستی": "Friendship",
+    "عشق": "Love",
+    "آسمان": "Sky",
+    "ستاره": "Star",
+    "ماه": "Moon",
+    "دریا": "Sea",
+    "گل": "Flower",
+    "خانه": "House",
+    "دل": "Heart",
+    "نور": "Light",
+    "باد": "Wind",
+    "کوه": "Mountain"
+  };
+
+  /* ============ نرمال‌سازی قوی فارسی ============ */
+  function normalizeFa(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/[\u200B-\u200F\uFEFF]/g, "")
+      .replace(/\u200c/g, "")
+      .replace(/[\u064B-\u0652]/g, "")
+      .replace(/[يىئ]/g, "ی")
+      .replace(/ك/g, "ک")
+      .replace(/[أإآٱا]/g, "ا")
+      .replace(/[ۀةه]/g, "ه")
+      .replace(/[ؤو]/g, "و")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
+  const faToEn = new Map();
+  const enToFa = new Map();
+
+  Object.keys(dict).forEach(function(fa){
+    faToEn.set(normalizeFa(fa), dict[fa]);
+    enToFa.set(dict[fa].toLowerCase().trim(), fa);
+  });
+
+  console.log("✅ دیکشنری بارگذاری شد. تعداد:", faToEn.size);
+
+  /* ================= عناصر ================= */
+  let currentLang = "fa-en";
+
+  const input = document.getElementById("wordInput");
+  const btn = document.getElementById("searchBtn");
+  const resultBox = document.getElementById("result");
+  const langButtons = document.querySelectorAll(".lang-btn");
+
+  langButtons.forEach(function(b){
+    b.addEventListener("click", function(){
+      langButtons.forEach(function(x){ x.classList.remove("active"); });
+      b.classList.add("active");
+      currentLang = b.dataset.lang;
+      input.placeholder = currentLang === "fa-en"
+        ? "واژه فارسی را بنویسید..."
+        : "Type an English word...";
+      input.value = "";
+      resetResult();
+    });
+  });
+
+  /* ================= ترجمه ================= */
+  function translate() {
+    const raw = input.value;
+    if (!raw || !raw.trim()) {
+      showError("لطفاً یک واژه وارد کنید.");
+      return;
+    }
+
+    if (currentLang === "fa-en") {
+      const key = normalizeFa(raw);
+      const answer = faToEn.get(key);
+      if (answer) {
+        showResult('معنی <span class="word">«' + raw.trim() + '»</span> : <strong>' + answer + '</strong>');
+      } else {
+        showError('واژه «' + raw.trim() + '» در دیکشنری یافت نشد.');
+      }
+    } else {
+      const key = raw.trim().toLowerCase();
+      const answer = enToFa.get(key);
+      if (answer) {
+        showResult('Meaning of <span class="word">«' + raw.trim() + '»</span> : <strong>' + answer + '</strong>');
+      } else {
+        showError('Word «' + raw.trim() + '» not found in dictionary.');
+      }
+    }
+  }
+
+  function showResult(html) {
+    resultBox.classList.remove("error");
+    resultBox.innerHTML = html;
+    resultBox.classList.remove("pop");
+    void resultBox.offsetWidth;
+    resultBox.classList.add("pop");
+  }
+
+  function showError(msg) {
+    resultBox.classList.add("error");
+    resultBox.innerHTML = msg;
+    resultBox.classList.remove("pop");
+    void resultBox.offsetWidth;
+    resultBox.classList.add("pop");
+  }
+
+  function resetResult() {
+    resultBox.classList.remove("error");
+    resultBox.innerHTML = "واژه‌ای جستجو کنید تا معنی آن را ببینید";
+  }
+
+  btn.addEventListener("click", translate);
+  input.addEventListener("keydown", function(e){
+    if (e.key === "Enter") translate();
+  });
+
+  document.querySelectorAll("#suggest span").forEach(function(s){
+    s.addEventListener("click", function(){
+      input.value = s.textContent;
+      if (currentLang === "en-fa") langButtons[0].click();
+      translate();
+    });
+  });
+</script>
+</body>
+</html>
